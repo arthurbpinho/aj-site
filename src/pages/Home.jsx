@@ -12,6 +12,8 @@ import {
   ArrowRight,
   ChevronDown,
   Sparkles,
+  Gift,
+  Snowflake,
 } from "lucide-react";
 import Reveal from "../components/Reveal.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
@@ -23,26 +25,75 @@ import { coordinatorList } from "../data/coordinators.js";
 const PLAN_MONTHLY = "https://pay.hotmart.com/E100577277S?off=3op85xl5";
 const PLAN_ANNUAL = "https://pay.hotmart.com/E100577277S?off=e2lx8j1u";
 
+function StarOrnament({ className = "", delay = "0s" }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      style={{ animationDelay: delay }}
+      className={`pointer-events-none select-none natal-twinkle ${className}`}
+    >
+      <path d="M12 1.5 14.3 9.7 22.5 12 14.3 14.3 12 22.5 9.7 14.3 1.5 12 9.7 9.7Z" />
+    </svg>
+  );
+}
+
+function ChristmasRibbon() {
+  return (
+    <div className="relative overflow-hidden bg-gradient-to-r from-forest-950 via-crimson-900 to-forest-950 text-ink-50">
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent"
+      />
+      <div className="container-wide flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 py-2.5 text-center text-xs sm:text-sm">
+        <span className="inline-flex items-center gap-1.5 font-medium text-gold-300">
+          <Snowflake size={14} className="shrink-0" />
+          Especial de Natal
+        </span>
+        <span aria-hidden className="hidden text-ink-400 sm:inline">·</span>
+        <span className="text-ink-100">
+          Última chance do ano no valor original antes do reajuste do mês que vem
+        </span>
+        <span className="hidden rounded-full bg-paper/10 px-2.5 py-0.5 text-[11px] text-gold-300 ring-1 ring-gold-400/30 md:inline-block">
+          Sem precisar de cupom
+        </span>
+        <a
+          href="#planos"
+          className="inline-flex items-center gap-1 font-medium text-gold-300 underline decoration-gold-400/50 underline-offset-4 transition hover:text-gold-400"
+        >
+          Ver planos <ArrowRight size={13} />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-ink-50 via-ink-50 to-ink-100">
       <div
         aria-hidden
-        className="absolute inset-0 opacity-[0.18] pointer-events-none"
+        className="absolute inset-0 opacity-[0.24] pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 20% 10%, rgba(36,57,39,0.25), transparent 40%), radial-gradient(circle at 85% 70%, rgba(200,156,68,0.28), transparent 45%)",
+            "radial-gradient(circle at 18% 12%, rgba(139,30,36,0.22), transparent 40%), radial-gradient(circle at 85% 20%, rgba(36,57,39,0.25), transparent 42%), radial-gradient(circle at 75% 80%, rgba(200,156,68,0.30), transparent 45%)",
         }}
       />
-      <div className="container-wide relative grid gap-12 py-20 md:grid-cols-2 md:py-28 md:items-center">
+      <StarOrnament className="absolute right-[10%] top-10 hidden h-5 w-5 text-gold-500/50 md:block" delay="0.3s" />
+      <StarOrnament className="absolute left-[46%] top-20 hidden h-3.5 w-3.5 text-crimson-700/40 lg:block" delay="1.4s" />
+      <StarOrnament className="absolute left-[6%] bottom-16 hidden h-4 w-4 text-gold-600/40 md:block" delay="2.1s" />
+
+      <div className="container-wide relative grid gap-12 py-16 md:grid-cols-2 md:py-24 md:items-center">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-600"
+            className="mb-5 inline-flex items-center gap-2 rounded-full bg-crimson-50 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-crimson-800 ring-1 ring-crimson-700/20"
           >
-            Psicologia Analítica
+            <Gift size={14} className="text-crimson-700" />
+            Natal na Academia · Última chance do ano
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
@@ -61,17 +112,59 @@ function Hero() {
             className="mt-6 max-w-xl text-lg text-ink-700 leading-relaxed"
           >
             Uma formação séria e acessível em Psicologia Junguiana, diretamente
-            da sua casa. Uma comunidade de estudo contínuo, crítico e
-            intelectualmente honesto.
+            da sua casa. Neste Natal, aproveite a{" "}
+            <strong className="font-semibold text-forest-900">
+              última chance do ano
+            </strong>{" "}
+            para entrar pelo valor original antes do reajuste do próximo ano.
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="mt-6 flex flex-wrap items-center gap-2.5"
+          >
+            <span className="inline-flex items-baseline gap-2 rounded-full bg-paper px-4 py-2 text-sm shadow-sm ring-1 ring-ink-200">
+              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink-500">
+                Mensal
+              </span>
+              <span className="text-ink-400 line-through decoration-crimson-700/70">
+                R$ 60
+              </span>
+              <span className="font-semibold text-forest-900">R$ 50/mês</span>
+            </span>
+            <span className="inline-flex items-baseline gap-2 rounded-full bg-paper px-4 py-2 text-sm shadow-sm ring-1 ring-gold-500/40">
+              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-600">
+                Anual
+              </span>
+              <span className="text-ink-400 line-through decoration-crimson-700/70">
+                R$ 600
+              </span>
+              <span className="font-semibold text-forest-900">R$ 500/ano</span>
+            </span>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.23 }}
+            className="mt-2.5 text-xs text-ink-600"
+          >
+            Não precisa de cupom — o valor atual antes do reajuste já está aplicado.
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
-            <a href="#planos" className="btn-primary">
-              Assinar a Academia <ArrowRight size={16} />
+            <a
+              href="#planos"
+              className="btn bg-crimson-700 text-ink-50 shadow-sm hover:bg-crimson-600 hover:shadow-lg hover:-translate-y-0.5"
+            >
+              Garantir valor atual <ArrowRight size={16} />
             </a>
             <Link to="/cursos" className="btn-ghost">
               Ver cursos e grupos
@@ -97,7 +190,7 @@ function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
-            className="mt-10 grid max-w-md gap-3 text-sm text-ink-700"
+            className="mt-9 grid max-w-md gap-3 text-sm text-ink-700"
           >
             {[
               "Acesso a todos os cursos e grupos da Academia",
@@ -218,43 +311,60 @@ function Pillars() {
 
 function Plans() {
   return (
-    <section id="planos" className="relative scroll-mt-24 bg-forest-950 text-ink-50">
+    <section id="planos" className="relative overflow-hidden scroll-mt-24 bg-forest-950 text-ink-50">
       <div
         aria-hidden
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0 opacity-35"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 80% 20%, rgba(214,179,101,0.35), transparent 45%), radial-gradient(circle at 10% 80%, rgba(95,142,99,0.35), transparent 45%)",
+            "radial-gradient(circle at 80% 18%, rgba(214,179,101,0.38), transparent 45%), radial-gradient(circle at 15% 22%, rgba(166,38,45,0.28), transparent 42%), radial-gradient(circle at 12% 85%, rgba(95,142,99,0.35), transparent 45%)",
         }}
       />
+      <StarOrnament className="absolute left-[8%] top-16 hidden h-4 w-4 text-gold-400/50 md:block" delay="0.2s" />
+      <StarOrnament className="absolute right-[12%] top-28 hidden h-5 w-5 text-gold-300/45 md:block" delay="1.2s" />
+      <StarOrnament className="absolute right-[7%] bottom-24 hidden h-3.5 w-3.5 text-gold-400/40 md:block" delay="2.4s" />
+
       <div className="container-wide relative py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-xs uppercase tracking-[0.3em] text-gold-400">
-            Assinatura
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-crimson-800/50 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.26em] text-gold-300 ring-1 ring-gold-400/30">
+            <Snowflake size={13} className="text-gold-400" />
+            Especial de Natal · Última chance do ano
           </p>
           <h2 className="font-serif text-4xl md:text-5xl leading-tight">
-            Tenha acesso a tudo, por um valor acessível.
+            Garanta o valor original antes do reajuste do próximo ano.
           </h2>
           <p className="mt-5 text-ink-300 leading-relaxed">
-            Funcionamos exclusivamente no modelo de assinatura, com foco em uma
-            comunidade de estudo e ensino. A assinatura libera todos os nossos
-            cursos, grupos de estudo, aulas síncronas, gravações e certificados.
+            No mês que vem nossos planos serão reajustados para{" "}
+            <strong className="font-medium text-ink-100">R$ 60/mês</strong> e{" "}
+            <strong className="font-medium text-ink-100">R$ 600/ano</strong>.
+            Neste Natal, você ainda assina pelo valor atual com acesso completo
+            a todos os cursos, grupos de estudo, aulas síncronas, gravações e
+            certificados.
           </p>
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-900/80 px-4 py-2 text-xs text-ink-200 ring-1 ring-gold-400/30">
+            <Gift size={14} className="shrink-0 text-gold-400" />
+            <span>
+              Não precisa de cupom — o valor original antes do reajuste já está aplicado.
+            </span>
+          </div>
         </div>
 
         <div className="mt-14 mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:gap-10 md:items-stretch">
           <PlanCard
             badge="Plano Mensal"
+            originalPrice="R$ 60"
             price="R$ 50"
             period="/mês"
-            description="Acesso completo enquanto a assinatura estiver ativa. Renovação automática até o cancelamento."
+            highlight="Última chance antes do reajuste"
+            description="Acesso completo enquanto a assinatura estiver ativa. Em janeiro passa para R$ 60/mês. Renovação automática até o cancelamento."
             features={[
               "Todos os cursos e grupos",
               "Encontros síncronos",
               "Comunidade exclusiva no WhatsApp",
+              "Sem precisar de cupom — valor atual já aplicado",
               "Cancele quando quiser",
             ]}
-            cta="Assinar mensal"
+            cta="Assinar mensal por R$ 50"
             href={PLAN_MONTHLY}
             variant="default"
           />
@@ -264,16 +374,17 @@ function Plans() {
             price="R$ 500"
             period="/ano"
             monthlyEquivalent="R$ 42/mês"
-            highlight="R$ 100 de desconto"
-            description="Parcele em até 9x conforme as condições de parcelamento. Renovação automática até o cancelamento."
+            highlight="R$ 100 de economia antes do reajuste"
+            description="Parcele em até 9x conforme as condições de parcelamento. Em janeiro passa para R$ 600/ano. Renovação automática até o cancelamento."
             features={[
               "Tudo do plano mensal",
-              "R$ 500 à vista",
+              "R$ 500 à vista (em breve R$ 600)",
               "Ou em até 9x, conforme condições de parcelamento",
-              "R$ 100 de economia em relação ao plano mensal",
+              "R$ 100 de economia antes do reajuste",
+              "Sem precisar de cupom — valor atual já aplicado",
               "Compromisso com o estudo de longo prazo",
             ]}
-            cta="Assinar anual"
+            cta="Assinar anual por R$ 500"
             href={PLAN_ANNUAL}
             variant="featured"
           />
@@ -376,8 +487,8 @@ function PlanCard({ badge, price, originalPrice, period, monthlyEquivalent, high
         }`}
       >
         {featured && (
-          <span className="absolute right-6 top-6 rounded-full bg-gold-500 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-ink-950">
-            Mais vantajoso
+          <span className="absolute right-6 top-6 rounded-full bg-crimson-700 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-ink-50 shadow-sm">
+            Natal · Mais vantajoso
           </span>
         )}
         <p
@@ -390,8 +501,8 @@ function PlanCard({ badge, price, originalPrice, period, monthlyEquivalent, high
         <div className="mt-5 flex flex-wrap items-end gap-2">
           {originalPrice && (
             <span
-              className={`text-2xl md:text-3xl line-through ${
-                featured ? "text-ink-400" : "text-ink-500"
+              className={`text-2xl md:text-3xl line-through decoration-crimson-600/80 ${
+                featured ? "text-ink-400" : "text-ink-400"
               }`}
             >
               {originalPrice}
@@ -419,8 +530,14 @@ function PlanCard({ badge, price, originalPrice, period, monthlyEquivalent, high
           </p>
         )}
         {highlight && (
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gold-500/15 px-3.5 py-1.5 text-sm font-semibold text-gold-600 ring-1 ring-gold-500/40 aj-pop">
-            <Sparkles size={15} strokeWidth={2.25} className="text-gold-500" />
+          <div
+            className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold ring-1 aj-pop ${
+              featured
+                ? "bg-gold-500/15 text-gold-600 ring-gold-500/40"
+                : "bg-gold-500/15 text-gold-300 ring-gold-400/35"
+            }`}
+          >
+            <Sparkles size={15} strokeWidth={2.25} className="text-gold-400" />
             {highlight}
           </div>
         )}
@@ -725,6 +842,7 @@ export default function Home() {
 
   return (
     <>
+      <ChristmasRibbon />
       <Hero />
       <Pillars />
       <Plans />

@@ -16,10 +16,6 @@ const SITE_URL = "https://academiajunguiana.com";
 // uma imagem própria mais específica.
 const DEFAULT_IMAGE = `${SITE_URL}/midias/logos/logoverdeescura.png`;
 
-// Imagem de divulgação da Black Friday (1200x630), usada no preview da home
-// (index.html) e da rota /blackfriday.
-const BLACKFRIDAY_IMAGE = `${SITE_URL}/midias/blackfridaypreview.jpg`;
-
 // Crawlers (WhatsApp/Facebook) não renderizam AVIF; quando a imagem original
 // for .avif, apontamos para a versão .jpg gerada no build (mesmo nome).
 const ogImage = (img) => `${SITE_URL}${img.replace(/\.avif$/i, ".jpg")}`;
@@ -63,24 +59,10 @@ const ROUTE_META = {
     image: `${SITE_URL}/midias/trilhapreview.png`,
     type: "website",
   },
-  blackfriday: {
-    title: "Black November — Academia Junguiana",
-    description:
-      "Esquenta Black Friday da Academia Junguiana: assinatura com desconto para acessar todos os cursos, grupos e a comunidade.",
-    image: BLACKFRIDAY_IMAGE,
-    type: "website",
-  },
   bioinsta: {
     title: "Academia Junguiana — Todos os nossos links",
     description:
       "Nessa página você encontra todos os nossos links, diretamente do seu Instagram para a Academia Junguiana.",
-    image: `${SITE_URL}/midias/bioinstapreview.png`,
-    type: "website",
-  },
-  bioinstabf: {
-    title: "Black November — Links da Academia Junguiana",
-    description:
-      "Aproveite o cupom blacknovember para assinar a Academia Junguiana. Todos os nossos links em um só lugar.",
     image: `${SITE_URL}/midias/bioinstapreview.png`,
     type: "website",
   },
@@ -146,7 +128,7 @@ function routeOgPlugin() {
           .replace(/[ \t]*<meta\s+property="og:[^"]*"[^>]*>\s*/gi, "")
           .replace(/[ \t]*<meta\s+name="twitter:[^"]*"[^>]*>\s*/gi, "")
           .replace("</head>", `    ${tags}\n  </head>`);
-        if (route === "bioinsta" || route === "bioinstabf") {
+        if (route === "bioinsta") {
           html = html.replace(/[ \t]*<!-- Meta Pixel Code -->[\s\S]*?<!-- End Meta Pixel Code -->\s*/, "");
         }
         const outDir = path.join(distDir, route);
